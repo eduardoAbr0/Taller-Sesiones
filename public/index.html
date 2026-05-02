@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesiones</title>
+</head>
+<body>
+    <h1>Sesiones en el servidor</h1>
+
+    <label for="usuario" >Usuario: </label>
+    <input type="text" id="usuario" name="usuario">
+
+    <label for="password">Contraseña: </label>
+    <input type="password" name="password" id="password">
+
+    <button onclick="login()">Iniciar sesión</button>
+    <button onclick="logout()">Cerrar sesión</button>
+
+    <h2 id="resultado">Resultado: </h2>
+
+    <script>
+        async function login(){
+        const res = await fetch('/login',{
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            credentials: 'include',
+            body: JSON.stringify({
+                usuario: document.getElementById('usuario').value,
+                password: document.getElementById('password').value
+            })});
+
+        const data = await res.json();
+        document.getElementById('resultado').innerText = data.mensaje;
+
+        }
+
+        async function logout() {
+            const res = await fetch('/logout', {
+                method: 'POST',
+                credentials: 'include'
+            });
+            const data = await res.json();
+            document.getElementById('resultado').innerText = data.mensaje;
+        }
+    </script>
+
+</body>
+</html>
